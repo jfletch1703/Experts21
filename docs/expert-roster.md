@@ -2,6 +2,8 @@
 
 This is the advisory team a consultant would assemble to advise on this project. It is drawn from the research in this folder. Each **role** becomes an agent with a one-line job description. Each **skill** is a reusable capability; one skill can be shared by several agents, and the skill table lists who uses it.
 
+**Built as Claude Code files:** every role below is a subagent in `.claude/agents/` and every skill is a project skill in `.claude/skills/`. See [Part 5](#part-5--implementation-map) and the root `CLAUDE.md`.
+
 **How to read it:** agents have IDs (`A01`…) and skills have IDs (`S01`…). The *Primary docs* column shows which research files each agent should treat as its starting context.
 
 ---
@@ -137,3 +139,56 @@ How many agents use each skill (excluding S30, which every agent has):
 - A22 + A23 → **Marketing Lead**
 
 These merges bring the team to 18 agents without losing any skill coverage.
+
+---
+
+## Part 4 — Added for the built team
+
+| ID | Agent | One-line job description | Skills |
+|---|---|---|---|
+| A24 | **Orchestrator** (`orchestrator`) | Takes any question, decides which experts to bring in, runs them in parallel or in sequence, and returns one combined answer. | S31, S30 |
+| A25 | **Agent Architect** (`agent-architect`) | Meta agent that creates new agents and skills and improves existing ones, keeping the roster, routing table and CLAUDE.md in sync. | S32, S30 |
+
+| ID | Skill | What it lets an agent do | Used by |
+|---|---|---|---|
+| S31 | **Expert routing & synthesis** | Team directory, routing rules, briefing template, sequencing and the combined-answer format | A24 |
+| S32 | **Agent & skill authoring** | Claude Code subagent and skill file formats, team conventions, and the validation script | A25 |
+
+Total: **25 agents** and **32 skills**.
+
+## Part 5 — Implementation map
+
+| ID | Agent file | | ID | Skill folder |
+|---|---|---|---|---|
+| A01 | `engagement-lead` (`.claude/agents/engagement-lead.md`) | | S01 | `web-market-research` |
+| A02 | `specialty-coffee-expert` (`.claude/agents/specialty-coffee-expert.md`) | | S02 | `demographic-geospatial-analysis` |
+| A03 | `market-customer-analyst` (`.claude/agents/market-customer-analyst.md`) | | S03 | `competitor-place-lookup` |
+| A04 | `competitive-intelligence-analyst` (`.claude/agents/competitive-intelligence-analyst.md`) | | S04 | `survey-interview-design` |
+| A05 | `menu-food-developer` (`.claude/agents/menu-food-developer.md`) | | S05 | `coffee-domain-knowledge` |
+| A06 | `site-selection-advisor` (`.claude/agents/site-selection-advisor.md`) | | S06 | `spreadsheet-modeling` |
+| A07 | `financial-modeling-analyst` (`.claude/agents/financial-modeling-analyst.md`) | | S07 | `scenario-sensitivity-analysis` |
+| A08 | `capital-lending-advisor` (`.claude/agents/capital-lending-advisor.md`) | | S08 | `unit-economics-menu-costing` |
+| A09 | `tax-accounting-advisor` (`.claude/agents/tax-accounting-advisor.md`) | | S09 | `capital-raising-loan-packaging` |
+| A10 | `insurance-risk-manager` (`.claude/agents/insurance-risk-manager.md`) | | S10 | `tax-payroll-compliance` |
+| A11 | `commercial-lease-attorney` (`.claude/agents/commercial-lease-attorney.md`) | | S11 | `contract-drafting-redlining` |
+| A12 | `corporate-contracts-attorney` (`.claude/agents/corporate-contracts-attorney.md`) | | S12 | `commercial-lease-negotiation` |
+| A13 | `permitting-compliance-specialist` (`.claude/agents/permitting-compliance-specialist.md`) | | S13 | `florida-miami-regulatory-lookup` |
+| A14 | `employment-hr-compliance-advisor` (`.claude/agents/employment-hr-compliance-advisor.md`) | | S14 | `permit-tracking-scheduling` |
+| A15 | `cafe-operations-manager` (`.claude/agents/cafe-operations-manager.md`) | | S15 | `employment-law-hr-policy` |
+| A16 | `workforce-talent-lead` (`.claude/agents/workforce-talent-lead.md`) | | S16 | `sop-checklist-authoring` |
+| A17 | `barista-training-quality-lead` (`.claude/agents/barista-training-quality-lead.md`) | | S17 | `labor-scheduling-workforce-modeling` |
+| A18 | `supply-chain-procurement-manager` (`.claude/agents/supply-chain-procurement-manager.md`) | | S18 | `training-curriculum-design` |
+| A19 | `buildout-project-manager` (`.claude/agents/buildout-project-manager.md`) | | S19 | `inventory-procurement-management` |
+| A20 | `equipment-facilities-engineer` (`.claude/agents/equipment-facilities-engineer.md`) | | S20 | `food-safety-health-code` |
+| A21 | `restaurant-tech-data-specialist` (`.claude/agents/restaurant-tech-data-specialist.md`) | | S21 | `space-planning-layout` |
+| A22 | `brand-creative-director` (`.claude/agents/brand-creative-director.md`) | | S22 | `equipment-specification-sizing` |
+| A23 | `digital-community-pr-manager` (`.claude/agents/digital-community-pr-manager.md`) | | S23 | `construction-budgeting-bids` |
+| A24 | `orchestrator` (`.claude/agents/orchestrator.md`) | | S24 | `systems-integration-dashboards` |
+| A25 | `agent-architect` (`.claude/agents/agent-architect.md`) | | S25 | `brand-strategy-naming` |
+| | | | S26 | `bilingual-copywriting` |
+| | | | S27 | `social-influencer-marketing` |
+| | | | S28 | `local-seo-reputation` |
+| | | | S29 | `risk-assessment-continuity` |
+| | | | S30 | `executive-reporting` |
+| | | | S31 | `expert-routing-synthesis` |
+| | | | S32 | `agent-skill-authoring` |

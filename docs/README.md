@@ -24,6 +24,9 @@ Research brief for opening an independent **specialty coffee shop in Miami, Flor
 
 Miami is an attractive but expensive and competitive place to open a specialty café. Demand is strong: 46% of US adults drank specialty coffee in the past day (NCA 2025), the city has a deep espresso culture through *cafecito*, and tourism reached a record $22.7B in visitor spending in 2025. The economics are tight, though. Retail asking rents run about **$45–$100/sq ft/yr** in the neighborhoods where specialty coffee does well (Brickell, Wynwood, Coconut Grove, Miami Beach). The minimum wage is now $15. Green coffee prices hit an all-time high in 2025, and while they have eased about 25% year over year, they are still about double their 2020 level. Hurricane season also drives insurance costs. The most promising positioning is a differentiated, bilingual, neighborhood-anchored café in an **under-served or emerging submarket** (e.g., Biscayne Corridor/MiMo, Little Havana, Little River, Coral Way, Doral), not a head-to-head fight in Wynwood or Brickell.
 
+## The agent team
+These docs feed a team of 25 Claude Code subagents (`.claude/agents/`) and 32 skills (`.claude/skills/`). See the root `CLAUDE.md` for how to use them, and [expert-roster.md](expert-roster.md) for the roster and skill wiring.
+
 ## How agents should use these docs
 
 - Treat sourced numbers as current as of late 2026. Re-verify anything legal or regulatory (wages, taxes, permits) before acting on it.
