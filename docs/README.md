@@ -17,6 +17,7 @@ Research brief for opening an independent **specialty coffee shop in Miami, Flor
 | 9 | Business plan | [09-business-plan.md](09-business-plan.md) | $474K startup ($300K SBA + $174K equity). Year 2 revenue ~$1.12M with ~9% EBITDA. Works, but margins are thin unless labor productivity improves. |
 | 10 | Financial model (spreadsheet) | [10-financial-model.xlsx](10-financial-model.xlsx) | Formula-driven 36-month model: assumptions, startup costs, monthly P&L, annual summary, break-even. Edit the blue input cells. |
 | 11 | Lease LOI (contract template) | [11-lease-loi-template.md](11-lease-loi-template.md) | Non-binding commercial lease LOI with tenant-friendly positions (TI, free rent, permit contingency, capped guaranty). Needs attorney review. |
+| — | Expert roster | [expert-roster.md](expert-roster.md) | 23 advisory agents with one-line job descriptions, plus 30 skills mapped to the agents that use them. |
 | — | Sources | [sources.md](sources.md) | Links to every cited source. |
 
 ## One-paragraph summary
