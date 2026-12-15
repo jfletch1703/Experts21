@@ -16,7 +16,7 @@ Ranked by likelihood × impact for a first-unit independent café in Miami.
 | 10 | **Regulatory and tax changes** | Wage indexing, potential tariffs, resort taxes in beach cities, E-Verify (25+ employees). | Run an annual compliance review with a CPA and attorney. Keep membership in FRLA (Florida Restaurant & Lodging Association) for updates. |
 
 ## Early-warning metrics
-- Daily transactions vs. the break-even target (~230/day at the $10.50 baseline).
+- Daily transactions vs. the break-even target (~250/day before debt service, ~268/day with it, at the $10.50 baseline; see the *Break-even* sheet in [10-financial-model.xlsx](10-financial-model.xlsx)).
 - Prime cost (COGS plus labor) above 65% of sales.
 - Rent above 12% of sales after month 6.
 - Google rating below 4.4, or review velocity falling.

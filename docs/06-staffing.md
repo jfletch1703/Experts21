@@ -22,7 +22,7 @@ Tipped status requires the employee to receive more than $30/month in tips. Tips
 - **Peak (7–11 am):** 3–4 on bar and register. Off-peak: 2.
 - About **350–450 labor hours/week** in total.
 - **Headcount:** 1 GM, 2 shift leads, 6–10 part-time baristas. Total about **9–13 people**.
-- Example labor cost: 400 hrs × ~$16.50 blended = $6,600/week. Add the GM salary and ~10–12% payroll taxes for **≈ $33K/month**, or about 30–35% of revenue at baseline. That is the high end of target, so throughput per labor hour matters.
+- Example labor cost: 400 hrs × ~$16.50 blended = $6,600/week. Add the $60K GM salary and ~12% payroll burden for **≈ $37.6K/month**, or **~39% of revenue** at the $96K/month baseline. That is above the 28–35% target, so throughput per labor hour is the main profit lever. 350 hrs/week saves about $48K a year (see [10-financial-model.xlsx](10-financial-model.xlsx)).
 
 ## Hiring priorities
 - **Bilingual (English/Spanish) is close to essential.** Haitian Creole or Portuguese helps in some neighborhoods.

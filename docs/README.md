@@ -14,6 +14,9 @@ Research brief for opening an independent **specialty coffee shop in Miami, Flor
 | 6 | Staffing | [06-staffing.md](06-staffing.md) | Florida minimum wage is **$15.00/hr from Sept 30, 2026**. Plan for 8–14 staff, mostly part-time and bilingual. |
 | 7 | Marketing | [07-marketing.md](07-marketing.md) | Instagram/TikTok-led launch, a bilingual brand, a Cuban-coffee bridge menu, and a third place for remote work. |
 | 8 | Risks | [08-risks.md](08-risks.md) | Top risks: rent and lease terms, coffee price volatility, hurricanes and insurance, labor cost creep, and saturation in hot neighborhoods. |
+| 9 | Business plan | [09-business-plan.md](09-business-plan.md) | $474K startup ($300K SBA + $174K equity). Year 2 revenue ~$1.12M with ~9% EBITDA. Works, but margins are thin unless labor productivity improves. |
+| 10 | Financial model (spreadsheet) | [10-financial-model.xlsx](10-financial-model.xlsx) | Formula-driven 36-month model: assumptions, startup costs, monthly P&L, annual summary, break-even. Edit the blue input cells. |
+| 11 | Lease LOI (contract template) | [11-lease-loi-template.md](11-lease-loi-template.md) | Non-binding commercial lease LOI with tenant-friendly positions (TI, free rent, permit contingency, capped guaranty). Needs attorney review. |
 | — | Sources | [sources.md](sources.md) | Links to every cited source. |
 
 ## One-paragraph summary
@@ -24,4 +27,4 @@ Miami is an attractive but expensive and competitive place to open a specialty c
 
 - Treat sourced numbers as current as of late 2026. Re-verify anything legal or regulatory (wages, taxes, permits) before acting on it.
 - Each file ends with **Open questions** for the matching expert agent.
-- Shared assumptions used across files are listed in [04-costs.md](04-costs.md#baseline-model-assumptions).
+- Shared assumptions used across files are listed in [04-costs.md](04-costs.md#baseline-model-assumptions). The live numbers are in [10-financial-model.xlsx](10-financial-model.xlsx): if you change an input, update the business plan to match.

@@ -62,7 +62,7 @@ Industry references: equipment packages run about $50K at the budget end to $250
 | Line | % of revenue | ≈ $/month | Notes |
 |---|---|---|---|
 | Cost of goods (coffee, milk, food, cups) | 28–32% | $27,000–$31,000 | Specialty beans wholesale ~$10–$16/lb at current green prices *(estimate)*; milk and alt-milk are a big share |
-| Labor incl. payroll taxes and benefits | 28–35% | $27,000–$34,000 | $15/hr minimum from 9/30/2026. See [06-staffing.md](06-staffing.md) |
+| Labor incl. payroll taxes and benefits | 28–35% target (base model: ~39%) | $27,000–$38,000 | $15/hr minimum from 9/30/2026. 400 hrs/week + GM + burden ≈ $37.6K. See [06-staffing.md](06-staffing.md) |
 | Rent plus NNN (1,350 sq ft × ~$65 all-in) | 8–12% | ~$7,300 | Target ≤10% of sales; Brickell or Miami Beach can push this to 15%+ |
 | Utilities (power for AC and equipment, water) | 2–4% | $2,000–$3,500 | FPL electricity; AC runs year-round |
 | Insurance (GL, property/wind, workers' comp, liquor if any) | 1–2% | $800–$2,000 | Wind and flood endorsements raise cost |
@@ -78,7 +78,7 @@ Industry references: equipment packages run about $50K at the budget end to $250
 - Tangible personal property tax on equipment (Miami-Dade Property Appraiser, filed yearly).
 
 ## Break-even sketch *(estimate)*
-Fixed costs ≈ $45K/month (rent, base labor, insurance, utilities, other). Contribution margin ≈ 60–65% after COGS and variable costs gives break-even revenue of about **$70K–$75K/month, or ~230 transactions/day at $10.50**. Payback on a $450K investment at 12% EBITDA on $1.15M revenue is about 3.3 years.
+Now calculated in [10-financial-model.xlsx](10-financial-model.xlsx) (*Break-even* sheet). Base case: fixed costs ≈ $51.7K/month before debt service ($55.7K with a $300K SBA loan). Contribution margin is 65% after COGS, card fees and marketing. Break-even revenue is **≈ $79K/month before debt (~250 transactions/day)**, or **$85K with debt (~268/day at $10.50)**, against a 300/day target. That margin of safety is thin. Payback on $474K at year-3 EBITDA of ~$104K is about 4.6 years. The biggest lever is labor hours (see [09-business-plan.md](09-business-plan.md#what-the-model-is-telling-us)).
 
 ## Open questions (Finance agent)
 1. Build a 3-statement model with low, base and high scenarios for each shortlisted submarket.
