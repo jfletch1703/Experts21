@@ -4,7 +4,9 @@
 Run from anywhere: python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py
 Checks frontmatter syntax and required fields, unique names, that preloaded
 skills exist and can be preloaded, that the orchestrator's routing table and
-docs/expert-roster.md cover every agent, and the 10-50 agent limit.
+docs/expert-roster.md cover every agent, the 10-50 agent limit, that each
+agent has a valid model, a knowledge folder it is told to read, a personality,
+and a row in docs/agent-brains.md.
 """
 import os, re, sys
 import yaml
@@ -58,6 +60,14 @@ for f in sorted(os.listdir(AG)):
         elif str(skills[s].get("disable-model-invocation", "false")).lower() in ("true", "yes", "on", "1"):
             errors.append(f"{name}: skill '{s}' has disable-model-invocation and can't be preloaded")
     if "executive-reporting" not in sk: warnings.append(f"{name}: does not preload executive-reporting")
+    if fm.get("model") not in ("opus", "sonnet", "haiku", "inherit"):
+        errors.append(f"{name}: model must be opus, sonnet, haiku or inherit (got {fm.get('model')!r})")
+    if not os.path.isfile(os.path.join(ROOT, "knowledge", name, "README.md")):
+        errors.append(f"{name}: missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"{name}: system prompt does not tell it to read knowledge/{name}/")
+    if "## Your personality" not in body:
+        errors.append(f"{name}: system prompt has no '## Your personality' section")
     agents[name] = fm
 
 n = len(agents)
@@ -69,6 +79,10 @@ for name in agents:
     if name == "orchestrator": continue
     if f"| {name} |" not in routing: errors.append(f"routing table missing agent '{name}'")
     if f"`{name}`" not in roster: warnings.append(f"docs/expert-roster.md does not mention `{name}`")
+brains_path = os.path.join(ROOT, "docs/agent-brains.md")
+brains = open(brains_path, encoding="utf-8").read() if os.path.exists(brains_path) else ""
+for name in agents:
+    if f"`{name}`" not in brains: errors.append(f"docs/agent-brains.md does not list `{name}`")
 used = {s for a in agents.values() for s in (a.get("skills") or [])}
 for s in skills:
     if s not in used: warnings.append(f"skill '{s}' is not preloaded by any agent")

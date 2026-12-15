@@ -10,6 +10,8 @@ This repository holds the research for a consultant planning to open an independ
 | `docs/10-financial-model.xlsx` | Formula-driven financial model (edit only the blue input cells) |
 | `.claude/agents/*.md` | The subagents (one file per expert) |
 | `.claude/skills/<name>/SKILL.md` | The skills. Each expert preloads its skills through the `skills:` field. |
+| `knowledge/<agent-name>/` | Each agent's private knowledge folder. The agent reads it before every answer; its README says what belongs there. |
+| `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku), the reason for it, and its personality (name, voice, working style) |
 
 ## How to use the team
 - **Ask anything and let the team answer:** `Use the orchestrator agent: should we open in Coral Way or Brickell?`. The `orchestrator` picks the experts, briefs them, runs them in parallel or in sequence, and returns one combined answer.
@@ -18,6 +20,9 @@ This repository holds the research for a consultant planning to open an independ
 - **Ask one expert directly:** @-mention it, e.g. `@agent-financial-modeling-analyst what if rent is $70/sq ft?`. You can also name it in your request.
 - **Change the team:** `Use the agent-architect agent to add a sustainability expert`. The meta agent creates or improves agents and skills and keeps the roster and routing table in sync.
 - **Run a skill yourself:** type `/<skill-name>`, e.g. `/scenario-sensitivity-analysis`.
+
+## Feeding an agent documents
+Drop quotes, contracts, notes or data into `knowledge/<agent-name>/`, for example a roaster quote into `knowledge/supply-chain-procurement-manager/`. That agent reads the folder before every answer. Don't put secrets or unnecessary personal data there: the folder is committed to Git.
 
 ## The team (25 agents)
 | Area | Agents |
@@ -30,6 +35,8 @@ This repository holds the research for a consultant planning to open an independ
 | Technical | `buildout-project-manager` · `equipment-facilities-engineer` · `restaurant-tech-data-specialist` |
 | Marketing | `brand-creative-director` · `digital-community-pr-manager` |
 
+Each agent has a first name and personality (e.g. Marisol the orchestrator, Grace the financial analyst) and a model chosen for its work: 10 on opus, 14 on sonnet, 1 on haiku. See `docs/agent-brains.md`.
+
 Skill-to-agent wiring is in `docs/expert-roster.md` (Parts 2, 4 and 5) and in each agent's `skills:` frontmatter. Every agent preloads `executive-reporting`, the shared answer format.
 
 ## Working rules for Claude in this repo
@@ -37,6 +44,6 @@ Skill-to-agent wiring is in `docs/expert-roster.md` (Parts 2, 4 and 5) and in ea
 - **Keep numbers consistent.** If you change the model (`docs/10-financial-model.xlsx`), recalculate with `python3 .claude/skills/spreadsheet-modeling/scripts/recalc_check.py docs/10-financial-model.xlsx`, then update `docs/09-business-plan.md` and any other doc that quotes the changed figures.
 - **Legal, tax, insurance and financing output is general information.** Always recommend review by a licensed Florida professional.
 - **Advisory only.** Agents never sign, pay, submit applications, place orders, post publicly or contact third parties.
-- **Changing agents or skills:** follow `.claude/skills/agent-skill-authoring/SKILL.md`. Then run `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`, which must print `STATUS: OK`. Keep the team between 10 and 50 agents. Everything stays inside this repository.
+- **Changing agents or skills:** every agent needs a `model:`, a knowledge folder it reads first, a personality, and a row in `docs/agent-brains.md`. Then follow `.claude/skills/agent-skill-authoring/SKILL.md` and run `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`, which must print `STATUS: OK`. Keep the team between 10 and 50 agents. Everything stays inside this repository.
 - **New documents** go in `docs/` with the next number, and get a row in the `docs/README.md` index.
 - Requirements for the helper scripts: Python 3 with `openpyxl` and `pyyaml`. LibreOffice (`soffice`) is needed for spreadsheet recalculation.

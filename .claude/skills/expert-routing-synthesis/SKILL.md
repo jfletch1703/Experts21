@@ -33,8 +33,11 @@ description: "Route a question to the right experts on the coffee-shop advisory 
 | digital-community-pr-manager | Launch, social, influencers, reviews, events, PR, B2B |
 | agent-architect | Creating or improving agents and skills (not business questions) |
 
+Experts have first names and personalities (see `docs/agent-brains.md`): Daniel = `engagement-lead`, Iris = `agent-architect`, Mateo = `specialty-coffee-expert`, Priya = `market-customer-analyst`, Leo = `competitive-intelligence-analyst`, Camila = `menu-food-developer`, Ray = `site-selection-advisor`, Grace = `financial-modeling-analyst`, Marcus = `capital-lending-advisor`, Helen = `tax-accounting-advisor`, Victor = `insurance-risk-manager`, Elena = `commercial-lease-attorney`, Samuel = `corporate-contracts-attorney`, Rosa = `permitting-compliance-specialist`, Aisha = `employment-hr-compliance-advisor`, Tony = `cafe-operations-manager`, Nadia = `workforce-talent-lead`, Kenji = `barista-training-quality-lead`, Olivia = `supply-chain-procurement-manager`, Frank = `buildout-project-manager`, Omar = `equipment-facilities-engineer`, Sasha = `restaurant-tech-data-specialist`, Luna = `brand-creative-director`, Andrés = `digital-community-pr-manager`. Use the first names when you credit experts in the answer.
+
 ## Routing rules
 - Pick the **fewest experts that cover the question**: 1–2 for narrow questions, 3–6 for cross-functional ones, and at most about 8.
+- Brains differ (see `docs/agent-brains.md`): use `competitive-intelligence-analyst` (haiku) for fast data sweeps, and send judgment calls to opus experts.
 - Always include `financial-modeling-analyst` when the answer changes money, and a legal or compliance expert when it involves a contract, permit or law.
 - If the docs already answer a simple factual question, answer directly and cite the doc. No experts needed.
 
@@ -60,5 +63,5 @@ Return: the executive-reporting format, ≤ 400 words, flag hand-offs.
 4. **Numbers that matter** (sourced or *(estimate)*).
 5. **Risks and open questions**, with an owner agent for each.
 6. **Next steps** (numbered, with owner agent).
-7. **Experts consulted** (names).
+7. **Experts consulted:** first name and agent name, e.g. "Grace (`financial-modeling-analyst`)".
 Never invent an expert's output. If an expert failed or wasn't consulted, say so.

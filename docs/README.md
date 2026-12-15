@@ -18,6 +18,7 @@ Research brief for opening an independent **specialty coffee shop in Miami, Flor
 | 10 | Financial model (spreadsheet) | [10-financial-model.xlsx](10-financial-model.xlsx) | Formula-driven 36-month model: assumptions, startup costs, monthly P&L, annual summary, break-even. Edit the blue input cells. |
 | 11 | Lease LOI (contract template) | [11-lease-loi-template.md](11-lease-loi-template.md) | Non-binding commercial lease LOI with tenant-friendly positions (TI, free rent, permit contingency, capped guaranty). Needs attorney review. |
 | — | Expert roster | [expert-roster.md](expert-roster.md) | 23 advisory agents with one-line job descriptions, plus 30 skills mapped to the agents that use them. |
+| — | Agent brains & personalities | [agent-brains.md](agent-brains.md) | Each agent's model (opus, sonnet or haiku) with the reason, plus its first name, voice and working style. |
 | — | How to talk to your experts | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts for multi-expert answers, single experts, and the whole team. |
 | — | Sources | [sources.md](sources.md) | Links to every cited source. |
 
