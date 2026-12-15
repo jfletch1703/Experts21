@@ -12,6 +12,8 @@ This repository holds the research for a consultant planning to open an independ
 | `.claude/skills/<name>/SKILL.md` | The skills. Each expert preloads its skills through the `skills:` field. |
 | `knowledge/<agent-name>/` | Each agent's private knowledge folder. The agent reads it before every answer; its README says what belongs there. |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku), the reason for it, and its personality (name, voice, working style) |
+| `sdk/` | Node.js script that asks one agent a question through the Claude Agent SDK. See `sdk/README.md`. |
+| `exports/` | Agents packaged as uploadable Claude skills (for example `ray-real-estate-advisor.zip`) |
 
 ## How to use the team
 - **Ask anything and let the team answer:** `Use the orchestrator agent: should we open in Coral Way or Brickell?`. The `orchestrator` picks the experts, briefs them, runs them in parallel or in sequence, and returns one combined answer.

@@ -1,0 +1,18 @@
+{
+  "name": "experts21-ask-agent",
+  "version": "1.0.0",
+  "description": "Ask one Experts21 agent a question with the Claude Agent SDK",
+  "scripts": {
+    "ask": "node ask-agent.mjs",
+    "check": "node ask-agent.mjs --check"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.347",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=18.14"
+  }
+}
