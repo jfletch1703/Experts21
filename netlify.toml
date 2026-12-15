@@ -1,0 +1,24 @@
+# Netlify builds the Experts21 web app in web/ with no extra settings.
+# Set ANTHROPIC_API_KEY (and optionally APP_PASSWORD) in Netlify under
+# Site configuration > Environment variables. See web/README.md.
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+  # Always rebuild: the app reads .claude/, knowledge/ and docs/ outside web/.
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
