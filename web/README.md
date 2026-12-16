@@ -65,6 +65,26 @@ You need a Netlify account and an Anthropic API key. To get a key: in the Claude
    2. Try **Ask the whole team**.
    3. If you see a yellow banner, read the troubleshooting table below.
 
+### Deploy without your own API key (Netlify AI Gateway)
+
+On Netlify's credit-based plans (Free, Personal and Pro), you can skip step 3. Leave `ANTHROPIC_API_KEY` unset, and Netlify's **AI Gateway** gives the functions their own `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`. Claude usage is then billed to your **Netlify credits**: $1 of model usage = 180 credits.
+
+Things to know:
+- **Your own key wins.** If you set `ANTHROPIC_API_KEY` yourself, Netlify never overrides it, and the gateway isn't used.
+- **The first deploy may fail its first question.** The gateway works only after the project has had one production deploy. If the first question after your first deploy fails, trigger a deploy again.
+- **No refusal fallback through the gateway.** The gateway doesn't pass request headers, so the app automatically turns off the refusal fallback there. If a model declines a question, the chat says so.
+- **Per-minute rate limits** apply, by plan:
+
+  | Plan | Credits per minute | Equivalent |
+  |---|---|---|
+  | Free | 90 | about $0.50 of usage |
+  | Personal | 450 | about $2.50 |
+  | Pro | 1,800 | about $10 |
+
+  A whole-team question can make up to 6 calls, so on the Free plan it can hit the limit. Ask single experts, or wait a minute between team questions.
+- **Credits run out.** Watch usage under **Usage & billing**, and turn on auto recharge or buy credit packs if you need more.
+- **Checking which key is in use.** `https://<your-site>/api/health` shows `"keySource": "netlify-ai-gateway"` when the gateway is in use.
+
 **Updating the team.** Every push to `main` rebuilds the site. Changes you push to `.claude/agents/`, `.claude/skills/`, `knowledge/` or `docs/` show up after that rebuild. `netlify.toml` sets `ignore = "exit 1"` so Netlify always rebuilds, even when nothing inside `web/` changed.
 
 ## Run it on your computer
@@ -103,7 +123,7 @@ Other commands:
 
 | Variable | Required | What it does |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | Your Anthropic API key. Read only by the functions. |
+| `ANTHROPIC_API_KEY` | Yes, unless you use Netlify AI Gateway | Your Anthropic API key. Read only by the functions. Leave it unset on a credit-based Netlify plan to use the AI Gateway and pay with Netlify credits. |
 | `APP_PASSWORD` | Recommended | If set, every API call needs this password (the app asks for it once). |
 | `CLAUDE_MODEL_OPUS`, `CLAUDE_MODEL_SONNET`, `CLAUDE_MODEL_HAIKU` | No | Use a different model ID for a family, e.g. `CLAUDE_MODEL_OPUS=claude-opus-5`. Takes effect after a redeploy. |
 

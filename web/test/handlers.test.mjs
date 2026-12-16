@@ -99,6 +99,27 @@ test("input validation", async () => {
   assert.equal((await api.chat(new Request("http://x", { method: "GET" }))).status, 405);
 });
 
+test("on Netlify AI Gateway, no beta header or fallbacks are sent", async () => {
+  process.env.NETLIFY_AI_GATEWAY_KEY = "sk-ant-test";
+  try {
+    const health = await (await api.health(new Request("http://x/api/health"))).json();
+    assert.equal(health.keySource, "netlify-ai-gateway");
+    const evs = await events(await post(api.chat, { agent: "site-selection-advisor", messages: [{ role: "user", content: "hi" }] }));
+    assert.equal(evs.at(-1).t, "done");
+    let req = mock.requests.at(-1);
+    assert.equal(req.body.fallbacks, undefined);
+    assert.equal(req.headers["anthropic-beta"], undefined);
+    assert.ok(!req.path.includes("beta=true"));
+    assert.equal(req.body.model, "claude-sonnet-5-5");
+    const plan = await (await post(api.route, { question: "Q?" })).json();
+    assert.equal(plan.experts.length, 2);
+    req = mock.requests.at(-1);
+    assert.equal(req.headers["anthropic-beta"], undefined);
+  } finally {
+    delete process.env.NETLIFY_AI_GATEWAY_KEY;
+  }
+});
+
 test("APP_PASSWORD protects the API", async () => {
   process.env.APP_PASSWORD = "secret";
   try {

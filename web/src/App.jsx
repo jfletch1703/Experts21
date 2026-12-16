@@ -369,7 +369,7 @@ export default function App() {
   const warning = useMemo(() => {
     if (server === undefined) return null;
     if (server === null) return "Can't reach the /api functions. Locally, run `npm run dev`; on Netlify, check the deploy's Functions tab.";
-    if (!server.apiKeyConfigured) return "The server has no ANTHROPIC_API_KEY. Add it in Netlify (Site configuration → Environment variables) and redeploy.";
+    if (!server.apiKeyConfigured) return "The server has no ANTHROPIC_API_KEY. Add it in Netlify (Project configuration → Environment variables) and redeploy. On a credit-based Netlify plan, the AI Gateway can supply one instead; see web/README.md.";
     return null;
   }, [server]);
 

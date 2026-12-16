@@ -18,6 +18,15 @@ MODEL_IDS.inherit = MODEL_IDS.opus;
 // available for these models; other models simply stop on a refusal.
 const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
 
+// Netlify AI Gateway: on credit-based Netlify plans, if you don't set your own
+// ANTHROPIC_API_KEY, Netlify sets ANTHROPIC_API_KEY and ANTHROPIC_BASE_URL for
+// the functions and bills usage to your Netlify credits. The gateway doesn't
+// pass request headers through, so beta features (the refusal fallback needs
+// the anthropic-beta header) are turned off there.
+const onAiGateway = () =>
+  Boolean(process.env.NETLIFY_AI_GATEWAY_KEY) && process.env.ANTHROPIC_API_KEY === process.env.NETLIFY_AI_GATEWAY_KEY;
+const messagesApi = (p) => (p.betas ? getClient().beta.messages : getClient().messages);
+
 const AGENT_IDS = Object.keys(PROMPTS).filter((k) => !k.startsWith("__"));
 const EXPERT_IDS = AGENT_IDS.filter((id) => id !== "orchestrator" && id !== "agent-architect");
 const MAX_EXPERTS = 4;
@@ -62,7 +71,7 @@ function checkAccess(req) {
   const password = process.env.APP_PASSWORD;
   if (password && req.headers.get("x-app-password") !== password) throw new HttpError(401, "Password required");
   if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN)
-    throw new HttpError(500, "ANTHROPIC_API_KEY is not set on the server. In Netlify, add it under Site configuration → Environment variables, then redeploy.");
+    throw new HttpError(500, "ANTHROPIC_API_KEY is not set on the server. In Netlify, add it under Project configuration → Environment variables and redeploy, or use Netlify AI Gateway (credit-based plans) by leaving it unset.");
 }
 
 async function readBody(req) {
@@ -146,7 +155,7 @@ function params(promptKey, profile, messages, extra = {}) {
     thinking: { type: "adaptive" },
     output_config: { effort: PROFILES[profile].effort, ...extra.output_config },
   };
-  if (FALLBACK_MODELS.has(model)) {
+  if (FALLBACK_MODELS.has(model) && !onAiGateway()) {
     p.betas = ["server-side-fallback-2026-07-01"];
     p.fallbacks = "default";
   }
@@ -160,7 +169,7 @@ function params(promptKey, profile, messages, extra = {}) {
 // event and the browser says the answer was cut off.
 function streamReply(p) {
   const enc = new TextEncoder();
-  const stream = getClient().beta.messages.stream(p);
+  const stream = messagesApi(p).stream(p);
   const body = new ReadableStream({
     async start(controller) {
       const send = (obj) => controller.enqueue(enc.encode(JSON.stringify(obj) + "\n"));
@@ -208,6 +217,7 @@ export const health = handle(async () =>
     ok: true,
     passwordRequired: Boolean(process.env.APP_PASSWORD),
     apiKeyConfigured: Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN),
+    keySource: onAiGateway() ? "netlify-ai-gateway" : process.env.ANTHROPIC_API_KEY ? "your-key" : "none",
     agents: AGENT_IDS.length,
   })
 );
@@ -267,7 +277,7 @@ export const route = handle(async (req) => {
   const p = params("__route", "route", [{ role: "user", content: `${teamContext(body.history)}The consultant asks the whole team:\n\n${question}` }], {
     output_config: { format: { type: "json_schema", schema: ROUTE_SCHEMA } },
   });
-  const msg = await getClient().beta.messages.create(p);
+  const msg = await messagesApi(p).create(p);
   if (msg.stop_reason === "refusal") throw new HttpError(422, "The orchestrator declined this question.");
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   let plan;
